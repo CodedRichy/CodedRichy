@@ -89,7 +89,7 @@ get a working tool.
 If you're open to a 20-minute call, I'm available any day this week.
 
 Rishi Praseeth Krishnan
-rishi.praseeth@gmail.com | github.com/CodedRichy
+wylin@duck.com | github.com/CodedRichy
 ```
 
 **Send to at least 5 orgs this week.** One will say yes.
