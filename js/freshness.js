@@ -21,6 +21,7 @@
   // portfolio slug -> repo name (only repos that are actually public)
   var REPO_MAP = {
     'targetx': 'TargetX',
+    'ratchet': 'Ratchet',
     'gitpulse': 'GitPulse',
     'regulait': 'Regulait',
     'food-chain': 'food-chain-ideation',

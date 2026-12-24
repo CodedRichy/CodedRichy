@@ -52,6 +52,7 @@
     'gitpulse': 'GitPulse',
     'regulait': 'Regulait',
     'cvb': 'CVB',
+    'ratchet': 'Ratchet',
     'nulltrace': 'NullTrace',
     'litecpu16': 'LiteCPU16'
   };

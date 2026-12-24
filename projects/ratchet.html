@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ratchet — Rishi Praseeth Krishnan</title>
+  <meta name="description" content="Failure memory for web scrapers. Ratchet remembers which sites refuse your scraper and stops paying to fight them again. Open source, MIT.">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../assets/favicon-32x32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="../assets/favicon-16x16.png" sizes="16x16">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('rpk-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <script src="/js/analytics.js" defer></script>
+  <link rel="canonical" href="https://rishipraseeth.in/projects/ratchet">
+  <meta property="og:title" content="Ratchet — Rishi Praseeth Krishnan">
+  <meta property="og:description" content="Failure memory for web scrapers. Ratchet remembers which sites refuse your scraper and stops paying to fight them again. Open source, MIT.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rishipraseeth.in/projects/ratchet">
+  <meta property="og:image" content="https://rishipraseeth.in/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rishipraseeth.in/assets/og.png">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-wrap" id="navWrap">
+      <div class="nav-inner">
+        <a href="../index.html" class="nav-logo">Rishi Praseeth Krishnan</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="../index.html#work" class="nav-btn">Work</a>
+          <a href="../index.html#experience" class="nav-btn">Experience</a>
+          <a href="https://github.com/CodedRichy" target="_blank" rel="noopener noreferrer" class="nav-btn">
+            GitHub
+            <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg>
+          </a>
+          <span class="nav-divider" aria-hidden="true"></span>
+        </nav>
+        <div style="display:flex;align-items:center;">
+          <button class="nav-menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="nav-menu-panel" id="navMenuPanel">
+        <a href="../index.html#work" class="nav-btn">Work</a>
+        <a href="../index.html#experience" class="nav-btn">Experience</a>
+        <a href="https://github.com/CodedRichy" target="_blank" rel="noopener noreferrer" class="nav-btn">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="project-page" id="main">
+  <section>
+    <a href="../index.html#work" class="project-back">
+      <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+      Back to work
+    </a>
+    <div class="project-tags">
+      <span class="tag">Web scraping</span>
+      <span class="tag">Research</span>
+      <span class="tag">Python</span>
+      <span class="tag tag--accent">Open source</span>
+    </div>
+    <h1 class="project-hero-title">Ratchet</h1>
+    <p class="project-hero-sub">Failure memory for web scrapers. In August 2026 I measured where a scraper&rsquo;s cost went: 80.1% of it was spent on URLs that never returned a page. Ratchet remembers which sites refuse you, so the next run stops paying to fight them again.</p>
+    <div class="project-links">
+      <a href="https://github.com/CodedRichy/Ratchet" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      <a href="https://codedrichy.github.io/Ratchet/" target="_blank" rel="noopener noreferrer">Docs</a>
+      <a href="../writing/ratchet-failure-memory.html">Read the write-up</a>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <h2>The Problem</h2>
+    <p>A scraper climbs a ladder. Rung 1 is a plain HTTP request and costs almost nothing. The top rung launches a full browser and costs about 25 times as much. When the whole ladder fails, the scraper gives up for that run, and on the next run it climbs the whole ladder again.</p>
+    <p>I read Crawl4AI and Scrapy from source. Neither keeps a record, across runs, that a site beat it. Crawl4AI 0.9.6 goes further and refuses to cache a failed crawl, so every run re-fights the same lost battles.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>The First Idea Died</h2>
+    <p>My first guess was to remember the rung that <em>worked</em> and start there next time. On 160 domains, three passes, against a stateless control arm, it moved cost per URL by 1.0%. The ceiling was 1.5%, because 92 of the 147 domains reached only ever needed rung 1.</p>
+    <p>It also looked 28.4% faster for a while. A placebo group the memory could not touch got 27.3% faster too. The network was warming up. I killed it.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>What Worked</h2>
+    <p>Remembering the <em>losses</em>. After a site beats the whole ladder twice in a row, Ratchet pins it to the best rung that ever returned a page. Any success clears the streak, and every tenth run climbs anyway, so a site that drops its defences gets found again. The kill condition, written down before the run, was any lost page.</p>
+    <p><strong>Read this before the number:</strong> 156 of the 160 URLs were bare homepages, which hard sites serve to everyone. On that easy corpus, cost per URL fell 68% at steady state, with two pages gained and none lost.</p>
+    <p>On real product, listing and article pages from 16 hard commercial sites, Ratchet was 57% cheaper per delivered page than a scraper without memory, with no pages lost. The clearest finding was about fake successes: a third of what a plain request reported as success on those pages was a block page or a soft 404.</p>
+    <p><strong>Then the bigger run said no.</strong> On 24 December 2026 I reran it on 110 real pages from 14 hard sites. Ratchet was 20.4% cheaper than the scraper without memory but delivered 2.3 points less, which fails the bar I set before the first run. On the third pass it cost more than having no memory at all. My leading suspect is the probe counter, which counts fetches per host, and this corpus had up to 8 pages per host. That is not yet measured. Fake successes came in at about 1 in 5, lower than the 1 in 3 on 16 pages.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>What It Ships</h2>
+    <ul>
+      <li><strong>RatchetCrawler</strong>: a wrapper for Crawl4AI that skips sites known to refuse and rejects 200-status block pages, with the reason attached to every result.</li>
+      <li><strong>Typed failures</strong>: challenge, captcha, rate limit, soft 404 and more, each with the action the ladder takes next. Timeouts count as inconclusive, never as a refusal.</li>
+      <li><strong>Consent</strong>: robots.txt is obeyed by an RFC 9309 matcher, and an unreachable robots.txt is treated as a disallow.</li>
+    </ul>
+    <p>437 tests, none of which touch the network, on Linux and Windows CI.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>What It Does Not Show</h2>
+    <p>The hard-site results come from at most 16 sites, on one machine and one IP. 36 of 50 hard sites forbid crawling their deep pages in robots.txt, so a polite benchmark can only reach the rest. The fake-success counts were judged by Ratchet&rsquo;s own classifier. The Crawl4AI wrapper has only been tested against a fake crawler. Ratchet has never called a paid unlocking service.</p>
+  </section>
+
+  <nav class="project-section" aria-label="Project navigation">
+    <div class="project-links">
+      <a href="cvb.html">Previous: CVB</a>
+      <a href="hcr.html">Next Project: HCR</a>
+    </div>
+  </nav>
+  </main>
+
+  <footer style="padding: 48px 0 24px; text-align: center; font-size: var(--font-size-1); color: var(--text-tertiary);">
+    Rishi Praseeth Krishnan
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/memory.js"></script>
+  <script src="../js/player.js"></script>
+  <script src="../js/terminal.js"></script>
+</body>
+</html>

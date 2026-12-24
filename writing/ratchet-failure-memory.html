@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My scraper kept paying for pages that never arrived — Rishi Praseeth Krishnan</title>
+  <meta name="description" content="In August 2026 I measured where my scraper&#39;s money went. 80.1% of the cost went to URLs that never returned a page.">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../assets/favicon-32x32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="../assets/favicon-16x16.png" sizes="16x16">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('rpk-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <script src="/js/analytics.js" defer></script>
+  <link rel="canonical" href="https://rishipraseeth.in/writing/ratchet-failure-memory">
+  <meta property="og:title" content="My scraper kept paying for pages that never arrived — Rishi Praseeth Krishnan">
+  <meta property="og:description" content="In August 2026 I measured where my scraper&#39;s money went. 80.1% of the cost went to URLs that never returned a page.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rishipraseeth.in/writing/ratchet-failure-memory">
+  <meta property="og:image" content="https://rishipraseeth.in/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rishipraseeth.in/assets/og.png">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-wrap" id="navWrap">
+      <div class="nav-inner">
+        <a href="../index.html" class="nav-logo">Rishi Praseeth Krishnan</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="../index.html#work" class="nav-btn">Work</a>
+          <a href="../index.html#experience" class="nav-btn">Experience</a>
+          <a href="https://github.com/CodedRichy" target="_blank" rel="noopener noreferrer" class="nav-btn">
+            GitHub
+            <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg>
+          </a>
+          <span class="nav-divider" aria-hidden="true"></span>
+        </nav>
+        <div style="display:flex;align-items:center;">
+          <button class="nav-menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="nav-menu-panel" id="navMenuPanel">
+        <a href="../index.html#work" class="nav-btn">Work</a>
+        <a href="../index.html#experience" class="nav-btn">Experience</a>
+        <a href="https://github.com/CodedRichy" target="_blank" rel="noopener noreferrer" class="nav-btn">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+    <main class="project-page" id="main">
+  <section>
+    <a href="../index.html#writing" class="project-back">
+      <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+      Back
+    </a>
+    <div class="project-tags">
+      <span class="tag">Essay</span>
+      <span class="tag">Ratchet</span>
+    </div>
+    <h1 class="project-hero-title">My scraper kept paying for pages that never arrived</h1>
+  </section>
+
+  <section class="project-section">
+    <p>In August 2026 I measured where my scraper's money went. 80.1% of the cost went to URLs that never returned a page.</p>
+    <p>The scraper climbs a ladder. Rung 1 is a plain HTTP request and costs almost nothing. The top rung launches a full browser and costs about 25 times as much. When a site refuses the cheap request, the scraper climbs. When the whole ladder fails, it gives up for that run, and on the next run it climbs the whole ladder again. And again on the run after that.</p>
+    <p>Ratchet is a memory layer I built to sit under scrapers like Crawl4AI and Scrapy. It remembers what each domain needed last time.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>The first idea died</h2>
+    <p>My first guess was that remembering the rung that worked would compound. If a site needed rung 3 yesterday, start at rung 3 today and skip the failed attempts below it.</p>
+    <p>I tested it on 160 public domains, three passes, with a stateless control arm running the same corpus. Cost per URL moved 1.0%. The ceiling on that idea was 1.5%, because of the 147 domains I reached, 92 only ever needed rung 1. There was almost nothing to skip.</p>
+    <p>It also fooled me for a while. The memory arm finished 28.4% faster. Then I ran a placebo group of 146 URLs that the memory could not possibly affect, and they got 27.3% faster too. The network was warming up. The idea was dead.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Remembering the losses worked</h2>
+    <p>The data from that failed run pointed somewhere else. The expensive part was never the domains that worked. It was the domains that beat every rung and got the full ladder again on every pass.</p>
+    <p>So I changed one thing. Ratchet now records failures too. After a domain loses the whole ladder twice in a row, Ratchet caps it at the best rung that ever returned a page, or rung 1 if none ever did. Two guards stop it from giving up on pages it could win. Any success on the domain clears the streak. Every tenth capped run ignores the cap, so a site that drops its defences gets found again.</p>
+    <p>Before the run, I wrote down the bar and the kill condition. The bar was a 20% cost cut. The kill condition was any lost page, because a cheaper crawl that fetches less is easy to build and worth nothing.</p>
+    <p>Results, same 160 domains, 15 August 2026:</p>
+    <div class="post-table-wrap">
+      <table class="post-table">
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Pass 1</th><th scope="col">Pass 3</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Cost per URL, memory arm</th><td>8.03</td><td>1.98</td></tr>
+          <tr><th scope="row">Cost per URL, control arm</th><td>8.35</td><td>8.35</td></tr>
+          <tr><th scope="row">Success rate, memory arm</th><td>63.8%</td><td>65.0%</td></tr>
+          <tr><th scope="row">Cost per URL spent on failed pages</th><td>6.57</td><td>0.27</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>That is 75.4% cheaper per URL. The control arm ended on exactly the same total it started with, 1,335.2 rung units. Comparing URL by URL, two pages were gained and none were lost.</p>
+    <p>The saving can be traced unit by unit. 43 domains got capped, and every one of them had never returned a page in any arm or any pass. Those 43 account for 98.7% of the 969 units saved.</p>
+    <p><strong>The number I quote is 68%, not 75%.</strong> The every-tenth-run probe never fired in three passes. Spreading its cost over ten runs puts the steady state at 2.57 units per URL. That is a 68.0% drop, still more than three times the bar.</p>
+    <p>I also checked the failure I was most afraid of, a cap that makes the scraper settle for worse pages. Thin-page accepts stayed flat at 2. The median successful page got bigger, from 139 KB to 164 KB.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Then I found out my benchmark was too easy</h2>
+    <p>156 of my 160 test URLs were bare homepages.</p>
+    <p>Hard sites serve their homepage to everyone. They want to be found by search engines. The bot defences sit on search results, product pages and listings, which are the pages anyone actually wants to scrape.</p>
+    <p>I ran a separate test on 16 hard commercial sites, including Amazon, Walmart, eBay, Zillow and Booking. Every arm delivered the same 7 real pages. Ratchet spent 218 units on the first pass to get them. A one-line HTTP request got the same 7 for 16 units, every pass.</p>
+    <p>Not one page was won by climbing to a browser. By the third pass Ratchet had learned to stop climbing and spent 19 units, within 18% of the naive request. It never beat it. It stopped losing to it.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Real pages changed the answer</h2>
+    <p>So on 16 August I rebuilt the test on the same 16 sites, using real product, listing and article pages taken from each site's own sitemap. Asking for the pages people want made the same sites much harder. Ratchet's first pass cost 349.8 units, up from 218.</p>
+    <p>This time the ladder earned its keep. Ratchet came out 57% cheaper per delivered page than the stateless arm, with no pages lost, and its cost per page fell from 349.8 to 72.2 units over three passes. It was still falling.</p>
+    <p>Against the one-line request, the trade became real. Ratchet got 5 or 6 real pages out of 16. The naive request got 4. Those extra pages cost 3.6 to 11 times as much per page, so whether they are worth it depends on what a page is worth to you.</p>
+    <p>The clearest result was about fake successes. A third of what the naive request reported as success on those deep pages was a block page, a soft 404 or an interstitial. No error is raised and no result comes back empty, so a scraper that trusts the status code never finds out. Ratchet's own classifier judged those pages, so read the counts as a lower bound.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Then the bigger run said no</h2>
+    <p>On 24 December 2026 I reran it on 110 real pages from 14 hard sites. Ratchet was 20.4% cheaper than the stateless arm but delivered 2.3 points less. That fails the bar I wrote down before the first run.</p>
+    <p>It got worse on the third pass. Ratchet cost more than the arm with no memory at all. My leading suspect is the probe that re-tests a capped site every tenth run. It counts fetches per host, and this corpus had up to 8 pages per host, so the probe fired far more often than on one page per host. I have not measured that yet.</p>
+    <p>Fake successes came in at about 1 in 5. The 16-page run showed 1 in 3.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>What this does not show</h2>
+    <p>The 68% comes from a corpus of homepages. It measures sites that were mostly not refusing me. The deep-page runs are the honest picture for hard sites, and they cover at most 16 sites from one machine.</p>
+    <p>Ratchet costs more than a plain script until the cap engages. The cap needs two whole-ladder losses, so a site you crawl once pays full price and gets nothing back.</p>
+    <p>The probe cadence has never been tested against sites with intermittent outages. A site that is down for two passes gets capped for up to ten runs.</p>
+    <p>Ratchet has never called a paid unlocking service. The code is MIT-licensed at <a href="https://github.com/CodedRichy/Ratchet">github.com/CodedRichy/Ratchet</a>.</p>
+    <p>The next run needs per-page logging to explain the third pass, and a probe that counts runs per host. 36 of 50 hard sites forbid crawling their deep pages in robots.txt, so a polite benchmark can only reach the rest.</p>
+    <p>What I know so far is narrower than what I set out to prove. Remembering losses paid on easy pages and on 16 hard ones. On 110 it did not, yet. Trusting a 200 still does not pay.</p>
+  </section>
+
+  <nav class="project-section" aria-label="Essay navigation">
+    <div class="project-links">
+      <a href="agents-forget.html">Read: Why AI agents forget everything</a>
+      <a href="../index.html#work">Back to work</a>
+    </div>
+  </nav>
+  </main>
+
+  <footer style="padding: 48px 0 24px; text-align: center; font-size: var(--font-size-1); color: var(--text-tertiary);">
+    Rishi Praseeth Krishnan
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/memory.js"></script>
+  <script src="../js/player.js"></script>
+  <script src="../js/terminal.js"></script>
+</body>
+</html>

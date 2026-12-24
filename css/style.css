@@ -1000,6 +1000,41 @@ img { max-width: 100%; display: block; }
   border-radius: var(--radius-1);
   padding: 1px 6px;
 }
+/* results tables in writing; the wrapper scrolls sideways on narrow screens
+   instead of pushing the page wider than the viewport */
+.post-table-wrap {
+  overflow-x: auto;
+  margin-bottom: var(--space-4);
+  max-width: 62ch;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-2);
+  background: var(--card-bg);
+}
+.post-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-3);
+  color: var(--text-secondary);
+}
+.post-table th,
+.post-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+  vertical-align: top;
+}
+.post-table tbody tr:last-child th,
+.post-table tbody tr:last-child td { border-bottom: 0; }
+.post-table thead th { color: var(--text-primary); font-weight: 500; }
+.post-table tbody th { font-weight: 400; }
+.post-table td {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+.post-table thead th:not(:first-child) { text-align: right; }
 /* hero block sits on the same 48px rhythm as the sections below, with or
    without a row of links under the intro */
 .project-page > section:first-child { margin-bottom: var(--space-9); }
