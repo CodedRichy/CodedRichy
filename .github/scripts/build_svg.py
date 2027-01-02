@@ -61,6 +61,12 @@ THEMES = {
 
 SYS_LEADER_WIDTH = 19
 PROJECT_LEADER_WIDTH = 18
+PROJECT_ROW = 33
+
+
+def extra_height(data):
+    """The layout is drawn for 4 projects; everything below them moves by this."""
+    return (len(data["projects"]) - 4) * PROJECT_ROW
 
 
 def fetch_github_stats(user):
@@ -174,15 +180,15 @@ def project_rows(theme, data):
             f'    <tspan fill="{t["muted"]}">{escape(proj["stack"])}</tspan>\n'
             f"  </text>\n"
         )
-        y_name += 33
-        y_stack += 33
+        y_name += PROJECT_ROW
+        y_stack += PROJECT_ROW
     return "".join(out)
 
 
 def contact_rows(theme, data):
     t = THEMES[theme]
     out = []
-    y = 540
+    y = 540 + extra_height(data)
     for row in data["contact"]:
         for col, (label, value) in enumerate(row):
             x = 32 if col == 0 else 450
@@ -200,6 +206,7 @@ def contact_rows(theme, data):
 
 def build_svg(theme, data, live_stats):
     t = THEMES[theme]
+    extra = extra_height(data)
 
     summary = (
         f'<tspan fill="{t["green"]}">{escape(data["summary_static"])}</tspan>'
@@ -219,13 +226,13 @@ def build_svg(theme, data, live_stats):
     )
 
     palette = "".join(
-        f'  <rect x="{32 + i * 20}" y="578" width="14" height="14" rx="2" fill="{c}"/>\n'
+        f'  <rect x="{32 + i * 20}" y="{578 + extra}" width="14" height="14" rx="2" fill="{c}"/>\n'
         for i, c in enumerate(t["palette"])
     )
 
     contact_rule = "&#9472;" * 77
 
-    return f'''<svg viewBox="0 0 840 600" xmlns="http://www.w3.org/2000/svg">
+    return f'''<svg viewBox="0 0 840 {600 + extra}" xmlns="http://www.w3.org/2000/svg">
   <style>
     @keyframes blink {{ 0%,100%{{opacity:1}} 50%{{opacity:0}} }}
     @keyframes pulse {{ 0%,100%{{opacity:1}} 50%{{opacity:.3}} }}
@@ -234,7 +241,7 @@ def build_svg(theme, data, live_stats):
     text, tspan {{ font-family: 'Consolas','Courier New','Liberation Mono',monospace; }}
   </style>
 
-  <rect width="840" height="600" rx="12" fill="{t["bg"]}"/>
+  <rect width="840" height="{600 + extra}" rx="12" fill="{t["bg"]}"/>
 
   <rect width="840" height="44" rx="12" fill="{t["titlebar"]}"/>
   <rect y="34" width="840" height="10" fill="{t["titlebar"]}"/>
@@ -260,7 +267,7 @@ def build_svg(theme, data, live_stats):
   <text x="32" y="162" font-size="13" fill="{t["subtitle"]}">{escape(data["subtitle"])}</text>
 
 {sys_info}
-  <rect x="32" y="300" width="776" height="174" rx="6" stroke="{t["tool_border"]}" fill="none" stroke-width="1"/>
+  <rect x="32" y="300" width="776" height="{174 + extra}" rx="6" stroke="{t["tool_border"]}" fill="none" stroke-width="1"/>
   <rect x="33" y="301" width="774" height="25" rx="5" fill="{t["tool_header_bg"]}"/>
   <line x1="33" y1="326" x2="807" y2="326" stroke="{t["tool_border"]}"/>
   <text x="48" y="318" font-size="12">
@@ -271,11 +278,11 @@ def build_svg(theme, data, live_stats):
   <circle cx="795" cy="314" r="3" fill="{t["accent"]}" class="dot-pulse"/>
 
 {project_rows(theme, data)}
-  <text x="32" y="494" font-size="12">
+  <text x="32" y="{494 + extra}" font-size="12">
     {summary}
   </text>
 
-  <text x="32" y="518" font-size="12">
+  <text x="32" y="{518 + extra}" font-size="12">
     <tspan fill="{t["muted"]}">&#9472; </tspan><tspan fill="{t["accent"]}" font-weight="bold">Contact</tspan><tspan fill="{t["muted"]}"> {contact_rule}</tspan>
   </text>
 {contact_rows(theme, data)}

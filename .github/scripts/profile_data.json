@@ -14,31 +14,37 @@
   ],
   "projects": [
     {
-      "name": "HCR",
-      "desc": "persistent dev memory",
-      "badges": [["green", "1,498 tests"], ["blue", "PyPI"]],
-      "stack": "Python · FastAPI · Supabase · MCP · sqlite-vec"
+      "name": "TargetX",
+      "desc": "marks you still need, for KTU",
+      "badges": [["green", "free"], ["text", "Windows, macOS, Linux, Android"]],
+      "stack": "Tauri 2 · SolidJS · TypeScript · Rust"
     },
     {
-      "name": "NullTrace",
-      "desc": "endpoint security",
-      "badges": [["text", "18 detection engines"]],
-      "stack": "Python · Scapy · FastAPI · pywin32 · WebSocket"
+      "name": "CVB",
+      "desc": "do AI agents follow memory?",
+      "badges": [["text", "4 models"], ["text", "1,260 scored runs"]],
+      "stack": "Python · httpx · pytest"
     },
     {
-      "name": "Torque",
-      "desc": "model router",
-      "badges": [["text", "6 validation runs"], ["text", "v1 killed"]],
-      "stack": "TypeScript · Tauri 2 · SolidJS · Rust"
+      "name": "Ratchet",
+      "desc": "scraper failure memory",
+      "badges": [["green", "homepages 68% cheaper"], ["text", "no win on 110 hard pages"]],
+      "stack": "Python · SQLite · works under Crawl4AI"
     },
     {
-      "name": "FixMyPrompt",
-      "desc": "prompt optimization SaaS",
-      "badges": [["blue", "fixmyprompt.com"]],
-      "stack": "Next.js 16 · React 19 · Gemini 2.5 · Supabase"
+      "name": "Peerhall",
+      "desc": "class notes on the syllabus",
+      "badges": [["blue", "peerhall.pages.dev"], ["text", "in progress"]],
+      "stack": "React · TypeScript · Supabase · pdf.js"
+    },
+    {
+      "name": "Thylacine",
+      "desc": "my company",
+      "badges": [["blue", "thylacine.site"]],
+      "stack": "The home for all four projects above"
     }
   ],
-  "summary_static": "4 featured · 1,500+ tests passing",
+  "summary_static": "5 featured",
   "contact": [
     [["Email", "wylin@duck.com"], ["GitHub", "CodedRichy"]],
     [["LinkedIn", "rishi-praseeth"], ["Web", "rishipraseeth.in"]]
